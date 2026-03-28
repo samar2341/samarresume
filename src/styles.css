@@ -1,0 +1,205 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  font-size: clamp(11px, 1.9vw, 15px);
+}
+
+body {
+  background: #2a2a2a;
+  font-family: 'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+  color: #000;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  background: #fff;
+  width: min(794px, 100%);
+  margin: 2em auto;
+  padding: 2.8em 3em 3em;
+  box-shadow: 0 2px 28px rgba(0,0,0,.20);
+}
+
+.header { margin-bottom: 0; }
+
+h1 {
+  font-size: 2.65em;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: #000;
+}
+
+.contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0em;
+  margin-top: 0.3em;
+  font-size: 0.84em;
+  color: #000;
+}
+
+.contact-bar .item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+}
+
+.contact-bar .item:not(:last-child)::after {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 0.9em;
+  background: #000;
+  margin: 0 0.55em;
+  vertical-align: middle;
+  opacity: 0.5;
+}
+
+.contact-bar a {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.summary-text {
+  margin-top: 0.65em;
+  font-size: 0.88em;
+  line-height: 1.55;
+  color: #000;
+}
+
+hr.thick {
+  border: none;
+  border-top: 1.8px solid #000;
+  margin: 0.75em 0 0;
+}
+
+hr.section-rule {
+  border: none;
+  border-top: 0.9px solid #000;
+  margin: 0.3em 0 0.65em;
+}
+
+.section { margin-top: 0.95em; }
+
+.section-title {
+  font-size: 1em;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 0;
+}
+
+.job { margin-bottom: 0.8em; }
+.job:last-child { margin-bottom: 0; }
+
+.job-title {
+  font-size: 0.875em;
+  font-weight: 700;
+  color: #000;
+  letter-spacing: 0.01em;
+}
+
+.job-org {
+  font-size: 0.83em;
+  font-style: italic;
+  color: #000;
+  margin-bottom: 0.28em;
+}
+
+.job ul, .skills-list, .cert-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.job ul li,
+.skills-list li,
+.cert-list li {
+  font-size: 0.855em;
+  line-height: 1.52;
+  padding-left: 1em;
+  position: relative;
+  color: #000;
+}
+
+.job ul li::before,
+.skills-list li::before,
+.cert-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0.15em;
+  top: 0;
+  color: #000;
+  line-height: 1.52;
+}
+
+.extra-text {
+  font-size: 0.855em;
+  line-height: 1.52;
+  color: #000;
+}
+
+.edu-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+.edu-name {
+  font-size: 0.875em;
+  font-weight: 400;
+  color: #000;
+}
+.edu-years {
+  font-size: 0.855em;
+  color: #000;
+  white-space: nowrap;
+}
+.edu-degree {
+  font-size: 0.83em;
+  font-style: italic;
+  color: #000;
+  margin-top: 0.05em;
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 1.5em 1.1em 2em;
+    margin: 0;
+    width: 100%;
+  }
+
+  h1 {
+    font-size: 2em;
+  }
+
+  .edu-row {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .contact-bar .item:not(:last-child)::after {
+    display: none;
+  }
+
+  .contact-bar {
+    gap: 0.15em 0;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .page {
+    margin: 0;
+    box-shadow: none;
+    width: 100%;
+    padding: 1.5cm 1.8cm;
+  }
+}
